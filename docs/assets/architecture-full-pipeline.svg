@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#e8edf5"/>
+    </marker>
+    <marker id="arrow-dim" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#8b9cc0"/>
+    </marker>
+    <marker id="arrow-bi" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#a78bfa"/>
+    </marker>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="880" fill="#05080f"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LAYER 1: DATA SOURCES                          -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="40" y="38" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="2" text-transform="uppercase">DATA SOURCES</text>
+
+  <!-- Block 1: Cursor -->
+  <rect x="40" y="52" width="226" height="82" rx="8" fill="#1a2744" stroke="#2d3f5e" stroke-width="1.5"/>
+  <text x="153" y="76" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Cursor</text>
+  <text x="153" y="96" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="400" text-anchor="middle">AI-native code editor</text>
+  <text x="153" y="112" fill="#4a5a80" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" font-weight="400" text-anchor="middle">JSONL session logs</text>
+
+  <!-- Block 2: Claude Code -->
+  <rect x="281" y="52" width="226" height="82" rx="8" fill="#1a2744" stroke="#2d3f5e" stroke-width="1.5"/>
+  <text x="394" y="76" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Claude Code</text>
+  <text x="394" y="96" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="400" text-anchor="middle">Anthropic CLI agent</text>
+  <text x="394" y="112" fill="#4a5a80" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" font-weight="400" text-anchor="middle">JSONL conversation logs</text>
+
+  <!-- Block 3: VSCode AI -->
+  <rect x="522" y="52" width="226" height="82" rx="8" fill="#1a2744" stroke="#2d3f5e" stroke-width="1.5"/>
+  <text x="635" y="76" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">VSCode AI</text>
+  <text x="635" y="96" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="400" text-anchor="middle">GitHub Copilot / Extensions</text>
+  <text x="635" y="112" fill="#4a5a80" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" font-weight="400" text-anchor="middle">Telemetry &amp; usage logs</text>
+
+  <!-- Block 4: Codex CLI -->
+  <rect x="763" y="52" width="226" height="82" rx="8" fill="#1a2744" stroke="#2d3f5e" stroke-width="1.5"/>
+  <text x="876" y="76" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Codex CLI</text>
+  <text x="876" y="96" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="400" text-anchor="middle">OpenAI terminal agent</text>
+  <text x="876" y="112" fill="#4a5a80" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" font-weight="400" text-anchor="middle">Structured output logs</text>
+
+  <!-- Arrow: Layer 1 → Layer 2 -->
+  <line x1="505" y1="134" x2="505" y2="175" stroke="#4a5a80" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="505" y="160" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" font-weight="400" text-anchor="middle" dx="70">Ingest &amp; preprocess</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LAYER 2: LLM INFERENCING                       -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="40" y="192" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="2">LLM INFERENCING</text>
+
+  <!-- Block 1: AWS Bedrock Models -->
+  <rect x="40" y="206" width="310" height="100" rx="8" fill="#0f2a4a" stroke="#1e5a9e" stroke-width="1.5"/>
+  <text x="195" y="232" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">AWS Bedrock Models</text>
+  <text x="195" y="250" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Claude Sonnet/Haiku (Anthropic),</text>
+  <text x="195" y="264" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Amazon Nova Pro/Lite, Llama (Meta)</text>
+  <!-- Annotation: Bedrock -->
+  <rect x="100" y="274" width="190" height="22" rx="4" fill="none" stroke="#1e5a9e" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="195" y="289" fill="#22d3ee" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9" font-weight="500" text-anchor="middle">⟡ Amazon Bedrock managed access</text>
+
+  <!-- Block 2: AWS Bedrock Gateway -->
+  <rect x="365" y="206" width="310" height="100" rx="8" fill="#0f2a4a" stroke="#1e5a9e" stroke-width="1.5"/>
+  <text x="520" y="232" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">AWS Bedrock Gateway</text>
+  <text x="520" y="250" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Bedrock Runtime API, Guardrails,</text>
+  <text x="520" y="264" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">CloudWatch logging, IAM auth</text>
+  <!-- Annotation: Gateway features -->
+  <rect x="390" y="274" width="260" height="22" rx="4" fill="none" stroke="#1e5a9e" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="520" y="289" fill="#22d3ee" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9" font-weight="500" text-anchor="middle">Model routing · Throttling · Cross-region</text>
+
+  <!-- Block 3: Elastic Inference Service -->
+  <rect x="690" y="206" width="310" height="100" rx="8" fill="#0f2a4a" stroke="#1e5a9e" stroke-width="1.5"/>
+  <text x="845" y="232" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Elastic Inference Service</text>
+  <text x="845" y="250" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Amazon Titan Embeddings, ELSER,</text>
+  <text x="845" y="264" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Cohere on Bedrock, E5 multilingual</text>
+
+  <!-- Arrow: Layer 2 → Layer 3 -->
+  <line x1="505" y1="306" x2="505" y2="347" stroke="#4a5a80" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="505" y="332" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" font-weight="400" text-anchor="middle" dx="90">Model responses + embeddings</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LAYER 3: AGENT BUILDER & ORCHESTRATION         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="40" y="363" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="2">AGENT BUILDER &amp; ORCHESTRATION</text>
+
+  <!-- Block 1: Logstash Pipeline -->
+  <rect x="40" y="377" width="226" height="105" rx="8" fill="#1f1845" stroke="#5b4cb0" stroke-width="1.5"/>
+  <text x="153" y="400" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Logstash Pipeline</text>
+  <text x="153" y="418" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Parses raw logs from</text>
+  <text x="153" y="432" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Claude &amp; Cursor IDEs</text>
+  <!-- Annotation: Pipeline stages -->
+  <rect x="52" y="444" width="202" height="24" rx="4" fill="none" stroke="#5b4cb0" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="153" y="460" fill="#a78bfa" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9" font-weight="500" text-anchor="middle">Grok → JSON filter → ES output</text>
+
+  <!-- Block 2: Bedrock Agents -->
+  <rect x="281" y="377" width="226" height="105" rx="8" fill="#1f1845" stroke="#5b4cb0" stroke-width="1.5"/>
+  <text x="394" y="400" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Bedrock Agents</text>
+  <text x="394" y="418" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Action groups, Knowledge bases,</text>
+  <text x="394" y="432" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Lambda functions, S3 data sources</text>
+  <!-- Annotation: Agent capabilities -->
+  <rect x="296" y="444" width="196" height="24" rx="4" fill="none" stroke="#5b4cb0" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="394" y="460" fill="#a78bfa" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9" font-weight="500" text-anchor="middle">Multi-step reasoning &amp; tool use</text>
+
+  <!-- Block 3: Elasticsearch Vector Store -->
+  <rect x="522" y="377" width="226" height="105" rx="8" fill="#1f1845" stroke="#5b4cb0" stroke-width="1.5"/>
+  <text x="635" y="400" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">ES Vector Store &amp; RAG</text>
+  <text x="635" y="418" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Elasticsearch kNN, HNSW,</text>
+  <text x="635" y="432" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">semantic search, hybrid retrieval</text>
+  <!-- Annotation: RAG pattern -->
+  <rect x="537" y="444" width="196" height="24" rx="4" fill="none" stroke="#5b4cb0" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="635" y="460" fill="#a78bfa" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9" font-weight="500" text-anchor="middle">Embed → Store → Retrieve → Augment</text>
+
+  <!-- Block 4: Elastic AI Assistant -->
+  <rect x="763" y="377" width="226" height="105" rx="8" fill="#1f1845" stroke="#5b4cb0" stroke-width="1.5"/>
+  <text x="876" y="400" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Elastic AI Assistant</text>
+  <text x="876" y="418" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Playground, Connectors,</text>
+  <text x="876" y="432" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Attack discovery, ES|QL generation</text>
+
+  <!-- Bidirectional arrow: Logstash Pipeline ↔ Memory & RAG -->
+  <line x1="270" y1="425" x2="518" y2="425" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#arrow-bi)"/>
+  <line x1="518" y1="435" x2="270" y2="435" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#arrow-bi)"/>
+  <text x="394" y="418" fill="#a78bfa" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="8" font-weight="400" text-anchor="middle" opacity="0.8">RAG retrieval loop</text>
+
+  <!-- Arrow: Layer 3 → Layer 4 -->
+  <line x1="505" y1="482" x2="505" y2="523" stroke="#4a5a80" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="505" y="508" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" font-weight="400" text-anchor="middle" dx="85">Agent outputs + tool results</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LAYER 4: EVALUATION & GUARDRAILS               -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="40" y="540" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="2">EVALUATION &amp; GUARDRAILS</text>
+
+  <!-- Block 1: Policy engine -->
+  <rect x="40" y="554" width="310" height="88" rx="8" fill="#0a2e2a" stroke="#1a7a6e" stroke-width="1.5"/>
+  <text x="195" y="580" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Policy Engine</text>
+  <text x="195" y="598" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Custom Rules, PII Detection,</text>
+  <text x="195" y="612" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Toxicity Filters, Prompt Injection Defense</text>
+
+  <!-- Block 2: Evaluation scoring -->
+  <rect x="365" y="554" width="310" height="88" rx="8" fill="#0a2e2a" stroke="#1a7a6e" stroke-width="1.5"/>
+  <text x="520" y="580" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Evaluation Scoring</text>
+  <text x="520" y="598" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Compliance Score (0–100), Risk Level</text>
+  <text x="520" y="612" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">(low / med / high / critical), Violated Policies</text>
+
+  <!-- Block 3: Quality metrics -->
+  <rect x="690" y="554" width="310" height="88" rx="8" fill="#0a2e2a" stroke="#1a7a6e" stroke-width="1.5"/>
+  <text x="845" y="580" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Quality Metrics</text>
+  <text x="845" y="598" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Hallucination Detection, Faithfulness,</text>
+  <text x="845" y="612" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Answer Relevance, Latency SLA</text>
+
+  <!-- Arrow: Layer 4 → Layer 5 -->
+  <line x1="505" y1="642" x2="505" y2="683" stroke="#4a5a80" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="505" y="668" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" font-weight="400" text-anchor="middle" dx="82">Evaluated traces + metrics</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LAYER 5: SQUARESHIFT SENTINEL                   -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- Sentinel logo mark (simplified) -->
+  <g transform="translate(40, 686) scale(0.22)">
+    <polygon points="50,12 70,50 50,88 30,50" fill="none" stroke="#C0392B" stroke-width="3.5" stroke-linejoin="miter"/>
+    <circle cx="50" cy="50" r="8" fill="#C0392B"/>
+  </g>
+  <text x="62" y="700" fill="#C0392B" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2">SQUARESHIFT SENTINEL</text>
+  <text x="250" y="700" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="2">— OBSERVABILITY</text>
+
+  <!-- Block 1: AI Monitoring Dashboard -->
+  <rect x="40" y="712" width="310" height="95" rx="8" fill="#2e1410" stroke="#C0392B" stroke-width="1.5"/>
+  <text x="195" y="738" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">AI Monitoring Dashboard</text>
+  <text x="195" y="756" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">12-widget role-based analytics,</text>
+  <text x="195" y="770" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">real-time metrics, cost / usage / errors / latency</text>
+
+  <!-- Block 2: Trace Intelligence -->
+  <rect x="365" y="712" width="310" height="95" rx="8" fill="#2e1410" stroke="#C0392B" stroke-width="1.5"/>
+  <text x="520" y="738" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Trace Intelligence</text>
+  <text x="520" y="756" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Prompt/response audit, compliance</text>
+  <text x="520" y="770" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">scoring, policy violation tracking</text>
+
+  <!-- Block 3: AI Intelligence (Cost) -->
+  <rect x="690" y="712" width="310" height="95" rx="8" fill="#2e1410" stroke="#C0392B" stroke-width="1.5"/>
+  <text x="845" y="738" fill="#e8edf5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">AI Intelligence (Cost)</text>
+  <text x="845" y="756" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Hierarchical cost attribution:</text>
+  <text x="845" y="770" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Org → Team → Project → User</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- ELASTICSEARCH BACKING STORE                     -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <rect x="40" y="825" width="960" height="38" rx="6" fill="#0c1220" stroke="#1a2744" stroke-width="1"/>
+  <text x="62" y="849" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">Elasticsearch Cluster</text>
+  <text x="240" y="849" fill="#4a5a80" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" font-weight="400">claude-usage  ·  claude-costs  ·  claude-errors  ·  message_evaluation_demo_mock_v1</text>
+
+  <!-- Small arrow from Layer 5 to ES -->
+  <line x1="505" y1="807" x2="505" y2="825" stroke="#4a5a80" stroke-width="1.5" marker-end="url(#arrow-dim)"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- CROSS-CUTTING BARS (right side, layers 2-5)    -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- Bar 1: Logging & tracing -->
+  <rect x="1040" y="206" width="22" height="601" rx="4" fill="#1a2744" stroke="#2d3f5e" stroke-width="1" opacity="0.7"/>
+  <text transform="translate(1055, 506) rotate(-90)" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="1">LOGGING &amp; TRACING</text>
+
+  <!-- Bar 2: Auth & RBAC -->
+  <rect x="1075" y="206" width="22" height="601" rx="4" fill="#1a2744" stroke="#2d3f5e" stroke-width="1" opacity="0.7"/>
+  <text transform="translate(1090, 506) rotate(-90)" fill="#8b9cc0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="1">AUTH &amp; RBAC</text>
+
+  <!-- Dashed lines connecting bars to layers -->
+  <line x1="1040" y1="256" x2="1000" y2="256" stroke="#2d3f5e" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="1040" y1="430" x2="989" y2="430" stroke="#2d3f5e" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="1040" y1="598" x2="1000" y2="598" stroke="#2d3f5e" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="1040" y1="760" x2="1000" y2="760" stroke="#2d3f5e" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+  <!-- Auth bar connections -->
+  <line x1="1075" y1="256" x2="1062" y2="256" stroke="#2d3f5e" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="1075" y1="760" x2="1062" y2="760" stroke="#2d3f5e" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+  <!-- RBAC detail -->
+  <text x="1147" y="740" fill="#4a5a80" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="8" font-weight="400" text-anchor="middle" transform="rotate(-90, 1147, 740)">CXO → Eng Lead → Team Lead → Engineer</text>
+</svg>

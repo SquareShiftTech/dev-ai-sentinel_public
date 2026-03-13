@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevAI Sentinel — Product Specification</title>
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --paper: #fafaf8;
+    --muted: #6b6b6b;
+    --accent: #1a1a2e;
+    --rule: #d4d4d0;
+    --highlight: #f0efe8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 80px 40px 120px;
+  }
+
+  /* Header */
+  .doc-header {
+    border-top: 3px solid var(--ink);
+    padding-top: 48px;
+    margin-bottom: 64px;
+  }
+
+  .doc-header .company {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .doc-header h1 {
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+
+  .doc-header .subtitle {
+    font-size: 18px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 32px;
+  }
+
+  .doc-meta {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .doc-meta span { margin-right: 24px; }
+
+  /* Sections */
+  section {
+    margin-bottom: 56px;
+  }
+
+  h2 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  h4 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 32px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  blockquote {
+    border-left: 2px solid var(--ink);
+    padding-left: 24px;
+    margin: 28px 0;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--accent);
+    line-height: 1.6;
+  }
+
+  strong { font-weight: 600; }
+
+  /* Lists */
+  ul, ol {
+    padding-left: 24px;
+    margin-bottom: 16px;
+  }
+
+  li {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  li strong {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0 32px;
+    font-size: 14px;
+  }
+
+  thead th {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 12px 16px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* Code */
+  code {
+    font-family: 'SF Mono', 'Menlo', monospace;
+    font-size: 13px;
+    background: var(--highlight);
+    padding: 2px 6px;
+  }
+
+  /* Callout */
+  .callout {
+    background: var(--highlight);
+    padding: 24px 28px;
+    margin: 24px 0;
+    border-left: 2px solid var(--ink);
+  }
+
+  .callout p { margin-bottom: 8px; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* Footer */
+  .doc-footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+    margin-top: 80px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 40px 20px 80px; }
+    .doc-header h1 { font-size: 30px; }
+    table { font-size: 13px; }
+    thead th, tbody td { padding: 10px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="doc-header">
+    <div class="company">SquareShift</div>
+    <h1>DevAI Sentinel</h1>
+    <div class="subtitle">AI Developer Productivity, Cost &amp; Compliance Platform</div>
+    <div class="doc-meta">
+      <span>Product Specification &mdash; Broad Strokes</span>
+      <span>Version 0.1</span>
+      <span>March 2026</span>
+    </div>
+  </header>
+
+  <!-- 1. The Problem -->
+  <section>
+    <h2>1 &mdash; The Problem</h2>
+    <p>Every engineering org deploying AI coding agents &mdash; Claude Code, Cursor, Codex CLI, Copilot, Windsurf &mdash; faces the same blind spot: they have <strong>zero visibility</strong> into what these agents are actually doing, what it costs, and whether the prompts and generated code comply with security and IP policies.</p>
+    <p>Today, a developer can accidentally paste proprietary source code into a prompt, an agent can generate code with known vulnerability patterns, and a team can burn through $50K in tokens in a week &mdash; and nobody knows until the credit card bill arrives or the security audit fails.</p>
+    <p><strong>The gap:</strong> there is no unified observability layer purpose-built for the AI-assisted development workflow.</p>
+  </section>
+
+  <!-- 2. The Product -->
+  <section>
+    <h2>2 &mdash; The Product</h2>
+    <p>DevAI Sentinel is a real-time monitoring, cost governance, and compliance platform for AI-assisted software development. It intercepts every interaction between developers and their AI coding agents, indexes it, analyzes it, and surfaces actionable intelligence to both developers and engineering leaders.</p>
+    <p>Think of it as <strong>Elastic for your AI dev tools</strong> &mdash; but instead of monitoring infrastructure, it monitors the human-AI collaboration layer.</p>
+
+    <blockquote>&ldquo;Know exactly what your AI agents are doing, what it costs, and whether it&rsquo;s safe &mdash; before the code ships.&rdquo;</blockquote>
+
+    <h4>Target Users</h4>
+    <table>
+      <thead>
+        <tr><th>Persona</th><th>Pain</th><th>Value from Sentinel</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Individual Developer</strong></td>
+          <td>No idea how much my AI usage costs or if I'm leaking sensitive code in prompts</td>
+          <td>Real-time floating widget showing cost, flagged prompts, and compliance status</td>
+        </tr>
+        <tr>
+          <td><strong>Engineering Manager</strong></td>
+          <td>Can't see AI usage patterns across my team or enforce prompt hygiene</td>
+          <td>Team-level dashboards, cost attribution by developer, instant blocker scripts</td>
+        </tr>
+        <tr>
+          <td><strong>VP / Director of Engineering</strong></td>
+          <td>No way to forecast AI tooling costs or prove compliance to security/legal</td>
+          <td>Hierarchical drill-down, historical pattern analysis, exportable compliance reports</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. Architecture -->
+  <section>
+    <h2>3 &mdash; Architecture Overview</h2>
+    <p>The system is a pipeline with four stages: <strong>Capture</strong>, <strong>Transport</strong>, <strong>Analyze</strong>, and <strong>Surface</strong>.</p>
+
+    <h3>Capture Layer</h3>
+    <p>We intercept developer&ndash;agent interactions at the source using first-class extension points built into each coding tool:</p>
+    <ul>
+      <li><strong>Hooks</strong> (Claude Code, Codex CLI) &mdash; native lifecycle hooks that fire on prompt send, response receive, and tool execution.</li>
+      <li><strong>Extensions / Plugins</strong> (Cursor, VS Code-based agents) &mdash; lightweight extensions that capture prompt and response payloads.</li>
+      <li><strong>CLI Wrappers</strong> (fallback) &mdash; for tools without native hooks, a thin CLI wrapper captures stdin/stdout.</li>
+    </ul>
+    <p>The capture layer is deliberately thin. It does not evaluate or block &mdash; it just ships raw event data to the transport layer with minimal latency overhead.</p>
+
+    <h3>Transport Layer</h3>
+    <ul>
+      <li><strong>Elastic Agent</strong> &mdash; deployed on each developer's machine. Collects captured events, buffers them, and ships to Logstash.</li>
+      <li><strong>Logstash</strong> &mdash; receives raw events, normalizes the schema, enriches with metadata (developer ID, team, project, git branch), and forwards to Elasticsearch.</li>
+    </ul>
+
+    <h3>Analysis &amp; Storage Layer</h3>
+    <ul>
+      <li><strong>Elasticsearch Cluster</strong> &mdash; the core datastore. Stores every prompt, response, token count, cost estimate, and compliance flag as indexed, searchable documents.</li>
+      <li><strong>Agent Builder Framework</strong> &mdash; ML/LLM agents that continuously evaluate the data:
+        <ul>
+          <li><strong>Cost Agent:</strong> computes token usage and maps to dollar costs per model, per developer, per team.</li>
+          <li><strong>Compliance Agent:</strong> evaluates prompts and responses against configurable rule sets.</li>
+          <li><strong>Pattern Agent:</strong> mines the historical prompt repository for recurring patterns.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Surface Layer</h3>
+    <ul>
+      <li><strong>Floating Mac Widget</strong> &mdash; a slim, always-visible vertical strip showing real-time cost ticker, compliance status, and flagged-prompt count.</li>
+      <li><strong>Full Application Pane</strong> &mdash; three core views: Monitor, Investigate, and Allocate.</li>
+    </ul>
+  </section>
+
+  <!-- 4. Core Capabilities -->
+  <section>
+    <h2>4 &mdash; Core Capabilities</h2>
+
+    <h3>Monitor</h3>
+    <p>A dynamic, chat-driven dashboard. The developer or manager types a natural-language question and the system instantly generates a visualization tile and places it on the canvas.</p>
+    <ul>
+      <li>User types: &ldquo;Show me my token spend this week by model.&rdquo;</li>
+      <li>The NL-to-query engine translates this into an Elasticsearch aggregation.</li>
+      <li>A visualization tile renders on the canvas in real time.</li>
+      <li>The user can drag, resize, reorder, or delete tiles to compose their own dashboard.</li>
+      <li>Dashboard layouts persist per user.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>Key Design Principle:</strong> Zero-config dashboards. No one should need to learn a query language or configure a dashboard builder. You ask a question, you get a chart.</p>
+    </div>
+
+    <h3>Investigate</h3>
+    <p>A time-series prompt timeline. The developer scrolls through a chronological feed of every prompt and response, with flagged items visually highlighted.</p>
+    <ul>
+      <li>Filter by: time range, agent type, compliance flag, cost threshold, project/repo.</li>
+      <li>Each entry shows: prompt text (truncated), response summary, token count, cost, compliance flags with severity.</li>
+      <li>Click to expand: full prompt/response, the specific compliance rule triggered, suggested remediation.</li>
+      <li>Batch actions: dismiss flags, mark as false positive, escalate to manager.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>Key Design Principle:</strong> This is a developer's personal audit trail. It should feel like <code>git log</code>, not like a compliance dashboard. Fast, scannable, keyboard-navigable.</p>
+    </div>
+
+    <h3>Allocate</h3>
+    <p>A hierarchical tree view built for managers. Shows cost and compliance metrics rolled up across organizational structure.</p>
+    <ul>
+      <li>Tree root = the manager's org. Drill down: Division &rarr; Team &rarr; Developer.</li>
+      <li>Each node shows: total cost, cost trend, compliance score, flagged prompts, top violation categories.</li>
+      <li>Drill to developer level: individual prompt patterns, cost breakdown by agent/model, compliance history.</li>
+      <li>Export: CSV/PDF for finance and audit workflows.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>Key Design Principle:</strong> A manager should be able to answer &ldquo;which team is burning the most tokens and why?&rdquo; in under 10 seconds.</p>
+    </div>
+
+    <h4>Budget Controls</h4>
+    <p>Allocate doubles as the governance surface for token spend. Managers can set and enforce cost limits directly from the tree view.</p>
+
+    <h4>Setting Budgets</h4>
+    <ul>
+      <li>At any node in the org tree (division, team, or individual developer), the manager can set a monthly or weekly token budget in USD.</li>
+      <li>Budgets cascade downward: a team budget of $5,000/month auto-distributes across developers unless overridden at the individual level.</li>
+      <li>Visual indicators show burn rate against budget &mdash; green/amber/red &mdash; at every level of the tree.</li>
+    </ul>
+
+    <h4>Enforcement Modes</h4>
+    <ul>
+      <li><strong>Soft limit (default):</strong> Developer and manager get notified at 80% and 100% thresholds. No blocking. Usage continues but is flagged.</li>
+      <li><strong>Hard limit:</strong> At 100%, the system pushes a blocker script (same mechanism as Section 5.2) that throttles or blocks new prompts until the next budget cycle or until the manager raises the limit.</li>
+      <li><strong>Approval gate:</strong> At threshold, developer can request a budget extension directly from the widget. Manager approves/denies from Allocate view.</li>
+    </ul>
+
+    <h4>Budget vs. Actuals</h4>
+    <ul>
+      <li>Each tree node shows: budget set, actual spend, projected spend (linear extrapolation from current burn rate), and variance.</li>
+      <li>Managers can export budget-vs-actuals as CSV for finance reconciliation.</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>Key Design Principle:</strong> Budgets are guardrails, not handcuffs. The default is soft limits with clear visibility. Hard limits are opt-in and require the manager to explicitly choose enforcement. The goal is cost awareness first, cost control second.</p>
+    </div>
+  </section>
+
+  <!-- 5. Advanced Capabilities -->
+  <section>
+    <h2>5 &mdash; Advanced Capabilities</h2>
+
+    <h3>ML Pattern Engine</h3>
+    <p>Beyond real-time evaluation, we run a pattern analysis engine against the historical prompt repository. This is the intelligence layer that turns raw data into strategic insight.</p>
+    <table>
+      <thead>
+        <tr><th>Pattern Type</th><th>Example</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cost Waste</strong></td>
+          <td>Developer repeatedly sends the same boilerplate context, burning tokens on redundant input</td>
+          <td>Suggest prompt template or context caching</td>
+        </tr>
+        <tr>
+          <td><strong>Security Leak</strong></td>
+          <td>Multiple developers pasting API keys into prompts</td>
+          <td>Alert + auto-push blocker rule</td>
+        </tr>
+        <tr>
+          <td><strong>Quality Signal</strong></td>
+          <td>Prompts with certain structure produce higher-quality code</td>
+          <td>Surface as &ldquo;best practice&rdquo; template</td>
+        </tr>
+        <tr>
+          <td><strong>Compliance Drift</strong></td>
+          <td>A team's compliance score declining gradually</td>
+          <td>Alert manager with trend analysis</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Instant Blocker Scripts</h3>
+    <p>The enforcement mechanism. When a manager or the ML engine identifies a harmful pattern, Sentinel can push a blocker script that intercepts the problem at the developer's machine before the prompt ever reaches the AI agent.</p>
+    <ol>
+      <li>Manager identifies pattern (e.g., &ldquo;developers are sending production database credentials in prompts&rdquo;).</li>
+      <li>Manager creates a blocker rule in the Sentinel UI (or the ML engine auto-suggests one).</li>
+      <li>Sentinel pushes a script/hook to the Elastic Agent on target machines.</li>
+      <li>The script attaches to the coding agent's hook system and blocks or redacts the matching pattern before the prompt is sent.</li>
+      <li>Developer gets a clear, non-intrusive notification explaining what was blocked and why.</li>
+    </ol>
+    <div class="callout">
+      <p><strong>Key Design Principle:</strong> Blocker scripts are surgical, not blunt. They target specific patterns &mdash; they don't disable the AI agent.</p>
+    </div>
+
+    <h3>Codebase-as-Knowledge-Graph</h3>
+    <p>Sentinel can ingest an entire codebase and convert it into a searchable knowledge layer that augments the monitoring and compliance engines.</p>
+    <ul>
+      <li><strong>Document Index:</strong> READMEs, inline docs, architecture decision records, and comments are extracted and indexed. This lets the compliance agent understand what code is proprietary and sensitive.</li>
+      <li><strong>Network Graph:</strong> The codebase is parsed into a dependency and call graph &mdash; modules, functions, imports, API boundaries. This lets the system understand the blast radius when an AI-generated suggestion touches a critical path.</li>
+    </ul>
+    <p>Without codebase context, the compliance agent is operating blind. It can catch generic PII patterns, but it can't know that <code>calculatePremium()</code> in your insurance product is business-critical IP that should never appear in an AI prompt. The knowledge graph gives the engine that context.</p>
+  </section>
+
+  <!-- 6. Technology Stack -->
+  <section>
+    <h2>6 &mdash; Technology Stack</h2>
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>Technology</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Capture</td><td>Native hooks, VS Code extensions, CLI wrappers</td><td>TypeScript, Python, Bash</td></tr>
+        <tr><td>Transport</td><td>Elastic Agent + Logstash</td><td>Standard Elastic Stack deployment</td></tr>
+        <tr><td>Storage &amp; Analysis</td><td>Elasticsearch + Elastic Agent Framework (ML)</td><td>Agent Builder for compliance/cost/pattern agents</td></tr>
+        <tr><td>Mac Widget</td><td>Swift / SwiftUI</td><td>Floating window, WebSocket for real-time updates</td></tr>
+        <tr><td>Full App Pane</td><td>React + D3/Recharts + Elasticsearch DSL</td><td>Embedded in Mac app or standalone web</td></tr>
+        <tr><td>NL-to-Query</td><td>LLM (Claude API / local model)</td><td>Translates natural language to ES aggregations</td></tr>
+        <tr><td>Knowledge Graph</td><td>Tree-sitter + Neo4j or ES graph</td><td>Codebase structure and dependency mapping</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7. Data Model -->
+  <section>
+    <h2>7 &mdash; Core Data Model</h2>
+    <p>Every interaction captured by the system produces a <strong>Prompt Event</strong> document in Elasticsearch. This is the atomic unit of data in Sentinel.</p>
+    <table>
+      <thead>
+        <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>event_id</code></td><td>UUID</td><td>Unique event identifier</td></tr>
+        <tr><td><code>timestamp</code></td><td>datetime</td><td>When the prompt was sent</td></tr>
+        <tr><td><code>developer_id</code></td><td>string</td><td>Developer identity (from machine / SSO)</td></tr>
+        <tr><td><code>team_id</code></td><td>string</td><td>Org hierarchy mapping</td></tr>
+        <tr><td><code>agent_type</code></td><td>enum</td><td>claude_code | cursor | codex_cli | copilot | other</td></tr>
+        <tr><td><code>prompt_text</code></td><td>text</td><td>Full prompt content (encrypted at rest)</td></tr>
+        <tr><td><code>response_summary</code></td><td>text</td><td>Truncated/summarized response</td></tr>
+        <tr><td><code>tokens_in</code> / <code>tokens_out</code></td><td>integer</td><td>Token counts for cost calculation</td></tr>
+        <tr><td><code>cost_usd</code></td><td>float</td><td>Computed cost based on model pricing</td></tr>
+        <tr><td><code>compliance_flags[]</code></td><td>array</td><td>List of triggered rules with severity</td></tr>
+        <tr><td><code>git_context</code></td><td>object</td><td>Repo, branch, commit hash at time of prompt</td></tr>
+        <tr><td><code>project_id</code></td><td>string</td><td>Project/repo association</td></tr>
+        <tr><td><code>budget_config</code></td><td>object</td><td>Budget limits, enforcement mode, and thresholds per team/developer node</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Not Building -->
+  <section>
+    <h2>8 &mdash; What We Are Not Building (Yet)</h2>
+    <p>Clarity on scope is as important as the feature list. In v1, we are explicitly not building:</p>
+    <ul>
+      <li><strong>A prompt rewriting engine.</strong> We detect and flag &mdash; we don't auto-rewrite prompts. That's a v2 capability.</li>
+      <li><strong>Cross-company benchmarking.</strong> No aggregated comparisons across different Sentinel deployments. Single-tenant only in v1.</li>
+      <li><strong>Agent-agnostic proxy.</strong> We use native hooks, not a central proxy. This limits us to supported agents but avoids latency and reliability issues.</li>
+      <li><strong>Code review / PR integration.</strong> Sentinel monitors the prompt layer, not the commit layer. PR workflow integration is on the roadmap.</li>
+    </ul>
+  </section>
+
+  <!-- 9. Open Questions -->
+  <section>
+    <h2>9 &mdash; Open Questions for Engineering</h2>
+    <ol>
+      <li><strong>Prompt storage and privacy:</strong> Do we store full prompt text or only hashed/summarized versions? Full text enables better pattern analysis but raises data sensitivity concerns.</li>
+      <li><strong>Blocker script sandboxing:</strong> How do we prevent a badly written blocker script from breaking a developer's entire AI workflow? Need a sandbox/rollback mechanism.</li>
+      <li><strong>NL-to-query reliability:</strong> What's our fallback when the LLM generates a bad Elasticsearch query? Error, suggested correction, or pre-built dashboard?</li>
+      <li><strong>Knowledge graph freshness:</strong> How often do we re-index the codebase? On every commit? Nightly? On-demand?</li>
+      <li><strong>Elastic licensing:</strong> Are we building on Elastic Cloud, self-managed, or offering both? This affects Agent Builder framework availability.</li>
+      <li><strong>Budget cycle mechanics:</strong> Do budgets reset on calendar boundaries (1st of month) or rolling windows (last 30 days)? Calendar is simpler for finance; rolling is more accurate for engineering. Need input from both sides.</li>
+    </ol>
+  </section>
+
+  <!-- 10. Next Steps -->
+  <section>
+    <h2>10 &mdash; What Happens Next</h2>
+    <p>This document is the broad-strokes alignment artifact. Once the engineering team has read this and we've resolved the open questions, the next deliverables are:</p>
+    <ol>
+      <li><strong>Detailed Feature Specs</strong> &mdash; one per core capability (Monitor, Investigate, Allocate) with wireframes, API contracts, and acceptance criteria.</li>
+      <li><strong>Architecture Design Document</strong> &mdash; Elasticsearch index design, Logstash pipeline configs, agent framework schemas, WebSocket protocol for the widget.</li>
+      <li><strong>Capture Layer POC</strong> &mdash; build hooks for Claude Code and Cursor first, validate the data pipeline end-to-end.</li>
+      <li><strong>Mac Widget Prototype</strong> &mdash; floating strip with live cost ticker and compliance flag count, connected to a mock ES backend.</li>
+    </ol>
+  </section>
+
+  <footer class="doc-footer">
+    SquareShift &mdash; Internal &mdash; End of Document
+  </footer>
+
+</div>
+</body>
+</html>

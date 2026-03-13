@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Rich dark theme — cost dashboard style */
+    --background: 222 22% 7%;
+    --foreground: 210 20% 98%;
+    --card: 216 28% 14%;
+    --card-foreground: 210 20% 98%;
+    --popover: 216 26% 12%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 146 49% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 216 22% 18%;
+    --secondary-foreground: 210 20% 90%;
+    --muted: 216 20% 16%;
+    --muted-foreground: 215 14% 58%;
+    --accent: 166 76% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 216 22% 22%;
+    --input: 216 22% 20%;
+    --ring: 146 49% 42%;
+    --radius: 0.75rem;
+    --success: 146 49% 42%;
+    --warning: 38 92% 50%;
+    --info: 217 91% 60%;
+    --sidebar-background: 222 24% 9%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-border: 216 22% 18%;
+    /* Glow for card hover */
+    --card-glow: 146 49% 42%;
+    --card-glow-opacity: 0.45;
+    --card-glow-spread: 12px;
+  }
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: hsl(var(--background));
+  }
+}
+
+@layer components {
+  .sidebar-gradient {
+    background: linear-gradient(180deg, hsl(var(--sidebar-background)), hsl(216 28% 14%), hsl(222 22% 11%));
+  }
+  .glass-effect { backdrop-filter: blur(12px); }
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150;
+    color: rgba(255, 255, 255, 0.65);
+  }
+  .sidebar-item:hover {
+    color: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .sidebar-item-active {
+    color: rgba(255, 255, 255, 1) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: inset 3px 0 0 0 hsl(var(--primary));
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+  .page-container { @apply p-6 lg:p-8 max-w-[1600px] mx-auto; }
+  .page-container-full { @apply p-6 lg:p-8 w-full max-w-none; }
+  .page-header { @apply mb-8; }
+  .page-title { @apply text-2xl font-bold tracking-tight text-foreground; }
+  .page-subtitle { @apply text-sm text-muted-foreground mt-1; }
+
+  /* Rich dark card with gradient and hover glow */
+  .card-dark {
+    background: linear-gradient(145deg, hsl(216 28% 14%), hsl(216 24% 17%));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-dark:hover {
+    border-color: hsl(var(--primary) / 0.6);
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.25),
+      0 0 20px hsl(var(--primary) / 0.2),
+      0 0 40px hsl(var(--primary) / 0.1);
+  }
+
+  /* Global card hover glow — use on any card for the “highlight while hover” effect */
+  .card-hover-glow {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-hover-glow:hover {
+    border-color: hsl(var(--primary) / 0.5) !important;
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.3),
+      0 0 16px hsl(var(--primary) / 0.25),
+      0 0 32px hsl(var(--primary) / 0.12);
+  }
+}

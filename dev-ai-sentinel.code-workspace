@@ -1,0 +1,24 @@
+{
+  "folders": [
+    {
+      "name": "Frontend",
+      "path": "claude-code-demo-frontend"
+    },
+    {
+      "name": "Backend",
+      "path": "claude-code-demo-backend"
+    }
+  ],
+  "settings": {
+    "files.associations": {
+      "*.ts": "typescript",
+      "*.tsx": "typescriptreact",
+      "*.js": "javascript",
+      "*.mjs": "javascript"
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true
+    }
+  }
+}
